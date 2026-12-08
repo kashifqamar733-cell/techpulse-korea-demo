@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TechPulse Korea — Demo Rebuild · Washington Metro Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&family=Libre+Franklin:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff; --bg-soft:#f3f5f7; --surface:#ffffff; --surface-2:#eef2f5;
+    --ink:#15222f; --muted:#5b6d7d; --faint:#8496a6;
+    --navy:#0c2d4d; --navy-2:#0a243e; --red:#c8102e; --red-dark:#a50d26;
+    --gold:#b8862b; --line:#dde4ea; --line-strong:#c6d2dc;
+    --ok:#1c7c4d; --ok-bg:#e7f4ec;
+    --shadow:0 10px 30px rgba(12,45,77,.10);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c141d; --bg-soft:#101a25; --surface:#13202e; --surface-2:#182939;
+      --ink:#e9f0f6; --muted:#a3b5c4; --faint:#71869a;
+      --navy:#0a243e; --navy-2:#071a2e; --red:#e0344a; --red-dark:#c8102e;
+      --gold:#d29b3f; --line:#24374a; --line-strong:#31485f;
+      --ok:#4cc084; --ok-bg:#123527;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans KR","Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:"Noto Serif KR","Noto Sans KR",serif;line-height:1.25;margin:0}
+  p{margin:0}
+  a{color:var(--navy)}
+  @media (prefers-color-scheme: dark){ a{color:#8fc1ec} }
+  img{max-width:100%}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),textarea{font:inherit}
+  button,a.btn,.nav-link,.tab-btn,.dot,.arrow-btn{min-height:44px}
+  :focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  .section-soft{background:var(--bg-soft)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+  .kicker::before{content:"";width:26px;height:2px;background:var(--red);display:inline-block}
+  .sec-head{max-width:720px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.01em}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:16.5px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:10px 22px;border-radius:10px;border:1px solid transparent;
+    font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .demo-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px;vertical-align:middle}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--navy);color:#dbe7f2;font-size:13.5px}
+  .topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding-top:7px;padding-bottom:7px}
+  .topbar a{color:#fff;text-decoration:none;font-weight:600}
+  .topbar .tb-group{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+  .lang-switch{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+  .lang-switch button{min-height:32px;padding:2px 14px;background:transparent;color:#dbe7f2;border:0;cursor:pointer;font-weight:700;font-size:13px}
+  .lang-switch button.active{background:#fff;color:var(--navy)}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+  .brand{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.15}
+  .brand .b-name{font-family:"Libre Franklin","Noto Sans KR",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.01em}
+  .brand .b-name span{color:var(--red)}
+  .brand .b-sub{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+  nav.main{display:flex;gap:2px;align-items:center}
+  .nav-link{display:inline-flex;align-items:center;padding:8px 13px;border-radius:8px;
+    color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+  .nav-link:hover{background:var(--surface-2)}
+  .nav-cta{margin-left:8px}
+  .menu-btn{display:none;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    width:46px;height:46px;cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn svg{width:22px;height:22px;stroke:var(--ink)}
+  @media (max-width:920px){
+    nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);
+      border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px 20px 18px;box-shadow:var(--shadow)}
+    nav.main.open{display:flex}
+    .nav-link{padding:12px 10px}
+    .nav-cta{margin:8px 0 0}
+    .menu-btn{display:inline-flex}
+    header.site{position:sticky}
+    .header-in{position:relative}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--navy);color:#eef4fa;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-top:56px;padding-bottom:56px}
+  .hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:900;color:#fff;letter-spacing:-.01em}
+  .hero h1 .accent{color:#ff8296}
+  .hero .lede{margin-top:18px;font-size:17.5px;color:#c3d5e6;max-width:52ch}
+  .hero-points{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:#e6eef6}
+  .hero-points .tick{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--red);
+    display:inline-flex;align-items:center;justify-content:center;margin-top:2px}
+  .hero-points .tick svg{width:12px;height:12px;stroke:#fff;stroke-width:3}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
+  .hero .btn-ghost:hover{border-color:#fff}
+  .hero-card{background:#fff;color:#15222f;border-radius:16px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+  .hero-card h3{font-size:19px;margin-bottom:4px}
+  .hero-card p{color:#5b6d7d;font-size:14.5px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+  .hero-stats .stat{background:#f3f5f7;border-radius:12px;padding:14px 10px;text-align:center}
+  .hero-stats .num{font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:26px;color:var(--navy)}
+  .hero-stats .lbl{font-size:12.5px;color:#5b6d7d;font-weight:600}
+  @media (max-width:920px){ .hero .wrap{grid-template-columns:1fr} }
+
+  /* ---------- slideshow ---------- */
+  .show-shell{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:stretch}
+  @media (max-width:920px){ .show-shell{grid-template-columns:1fr} }
+  .stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;box-shadow:var(--shadow)}
+  .track{display:grid}
+  .slide{display:none;grid-template-columns:300px 1fr;min-height:380px}
+  .slide.active{display:grid}
+  @media (prefers-reduced-motion: reduce){ .slide{transition:none} html{scroll-behavior:auto} }
+  @media (max-width:640px){ .slide{grid-template-columns:1fr} }
+  /* paper cover (pure CSS mock of the printed paper) */
+  .cover{background:#fdfcf8;color:#1c2733;padding:20px 18px;display:flex;flex-direction:column;gap:10px;
+    border-right:1px solid #e5e0d2;font-family:"Noto Serif KR",serif}
+  .cover .masthead{border-bottom:3px double #1c2733;padding-bottom:8px;text-align:center}
+  .cover .masthead .paper-name{font-size:34px;font-weight:900;letter-spacing:.12em;line-height:1.1}
+  .cover .masthead .paper-sub{font-family:"Noto Sans KR",sans-serif;font-size:10.5px;letter-spacing:.18em;color:#6b7684;text-transform:uppercase;margin-top:4px}
+  .cover .issue-row{display:flex;justify-content:space-between;font-family:"Noto Sans KR",sans-serif;font-size:11.5px;color:#6b7684;border-bottom:1px solid #ddd6c4;padding-bottom:6px}
+  .cover .headline{font-size:21px;font-weight:900;line-height:1.35}
+  .cover .photo-block{border-radius:6px;min-height:92px;display:flex;align-items:flex-end;padding:10px;color:#fff;
+    font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:700}
+  .cover .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cover .bar{height:7px;border-radius:4px;background:#d9d2bf}
+  .cover .bar.short{width:62%}
+  .cover .bar.red{background:#c8102e;width:38%;height:8px}
+  .cover .foot{margin-top:auto;font-family:"Noto Sans KR",sans-serif;font-size:11px;color:#6b7684;border-top:1px solid #ddd6c4;padding-top:8px}
+  .slide-body{padding:30px 30px 74px;display:flex;flex-direction:column;gap:12px}
+  .slide-body .issue-tag{align-self:flex-start;background:var(--surface-2);color:var(--ink);
+    font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px}
+  .slide-body h3{font-size:clamp(22px,3vw,29px);font-weight:900}
+  .slide-body p{color:var(--muted);font-size:15.5px;max-width:46ch}
+  .slide-body ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:15px;display:grid;gap:5px}
+  .slide-body .spacer{flex:1}
+  .stage-controls{position:absolute;right:18px;bottom:16px;display:flex;gap:8px;align-items:center}
+  .arrow-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);
+    background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .arrow-btn:hover{border-color:var(--ink)}
+  .arrow-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2.4;fill:none}
+  .dots{position:absolute;left:20px;bottom:24px;display:flex;gap:8px}
+  .dot{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .dot::after{content:"";width:26px;height:5px;border-radius:99px;background:var(--line-strong);transition:background .2s,width .2s}
+  .dot.active::after{background:var(--red);width:38px}
+  .progress{height:4px;background:var(--surface-2)}
+  .progress i{display:block;height:100%;width:0;background:var(--red)}
+  .show-side{display:flex;flex-direction:column;gap:14px}
+  .side-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .side-card h3{font-size:17px;margin-bottom:6px}
+  .side-card p{color:var(--muted);font-size:14.5px}
+  .side-card .btn{margin-top:14px;width:100%}
+  .thumb-list{display:grid;gap:8px}
+  .thumb{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+  .thumb:hover{border-color:var(--line-strong)}
+  .thumb.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+  .thumb .t-badge{flex:0 0 auto;width:46px;height:56px;border-radius:6px;background:var(--navy);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:15px;line-height:1.1}
+  .thumb .t-badge small{font-family:"Noto Sans KR",sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em}
+  .thumb .t-txt strong{display:block;font-size:14.5px;line-height:1.35}
+  .thumb .t-txt span{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- quick links ---------- */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:920px){ .quick{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .quick{grid-template-columns:1fr} }
+  .quick a{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink)}
+  .quick a:hover{border-color:var(--line-strong);box-shadow:var(--shadow)}
+  .quick .q-ic{flex:0 0 auto;width:44px;height:44px;border-radius:10px;background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center}
+  .quick .q-ic svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.9}
+  .quick strong{display:block;font-size:16px}
+  .quick span{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- posting columns ---------- */
+  .columns{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .columns.two{grid-template-columns:1fr 1fr}
+  @media (max-width:920px){ .columns,.columns.two{grid-template-columns:1fr} }
+  .col-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .col-head{padding:20px 22px 14px;border-bottom:3px solid var(--red)}
+  .col-head.navy{border-color:var(--navy)}
+  .col-head.gold{border-color:var(--gold)}
+  .col-head h3{font-size:20px}
+  .col-head p{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .post-list{list-style:none;margin:0;padding:8px 12px;flex:1}
+  .post-list li{border-bottom:1px dashed var(--line)}
+  .post-list li:last-child{border-bottom:0}
+  .post-item{display:block;padding:13px 10px;text-decoration:none;color:var(--ink);border-radius:8px}
+  .post-item:hover{background:var(--surface-2)}
+  .post-item .p-date{font-size:12px;color:var(--faint);font-weight:700;letter-spacing:.04em}
+  .post-item .p-title{display:block;font-weight:700;font-size:15.5px;line-height:1.45;margin-top:2px}
+  .post-item .p-note{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .col-foot{padding:14px 22px 20px}
+  .col-foot a{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--red);display:inline-flex;align-items:center;min-height:36px}
+
+  /* ---------- listings ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tab-btn{padding:8px 18px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);
+    color:var(--ink);font-weight:700;font-size:14.5px;cursor:pointer}
+  .tab-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:920px){ .listing-grid{grid-template-columns:1fr} }
+  .listing{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .listing .l-photo{height:150px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:700;font-size:13px}
+  .listing .l-body{padding:16px 18px 18px}
+  .listing .l-price{font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:21px}
+  .listing .l-addr{font-weight:700;margin-top:2px}
+  .listing .l-meta{color:var(--muted);font-size:13.5px;margin-top:4px}
+  .listing .l-badge{display:inline-block;background:rgba(0,0,0,.45);border-radius:6px;padding:3px 9px;font-size:12px}
+
+  /* ---------- about / team ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+  @media (max-width:920px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid h2{font-size:clamp(26px,4vw,36px);font-weight:900}
+  .about-grid .body-txt{color:var(--muted);margin-top:14px;display:grid;gap:12px;font-size:16px}
+  .team-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+  .team-card h3{font-size:18px;margin-bottom:14px}
+  .team-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .team-row:last-child{border-bottom:0}
+  .team-row span{color:var(--muted)}
+  .big-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  @media (max-width:920px){ .big-stats{grid-template-columns:repeat(2,1fr)} }
+  .big-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+  .big-stat .num{font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:34px;color:var(--red)}
+  .big-stat .lbl{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px}
+
+  /* ---------- forms ---------- */
+  .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  @media (max-width:920px){ .form-grid{grid-template-columns:1fr} }
+  form.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+  .f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){ .f-row{grid-template-columns:1fr} }
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .field label .req{color:var(--red)}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line-strong);border-radius:10px;
+    padding:10px 12px;background:var(--bg);color:var(--ink);min-height:46px}
+  .field textarea{min-height:96px;resize:vertical}
+  .field .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .field input[type="file"]{padding:8px 12px}
+  .form-note{font-size:13px;color:var(--muted);margin-top:12px}
+  .success{display:none;border:1px solid var(--ok);background:var(--ok-bg);color:var(--ink);
+    border-radius:12px;padding:16px 18px;margin-top:16px;font-size:15px}
+  .success.show{display:block}
+  .success strong{color:var(--ok)}
+  .success a{font-weight:700}
+  .steps{counter-reset:step;display:grid;gap:0}
+  .step{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .step:last-child{border-bottom:0}
+  .step .n{counter-increment:step;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .step .n::before{content:counter(step)}
+  .step h4{margin:0 0 3px;font-size:16px;font-family:"Noto Sans KR",sans-serif}
+  .step p{color:var(--muted);font-size:14.5px}
+  .step code{background:var(--surface-2);border-radius:5px;padding:1px 6px;font-size:13px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-2);color:#c9d9e8;margin-top:0}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;padding-top:48px;padding-bottom:36px}
+  @media (max-width:920px){ footer .wrap{grid-template-columns:1fr} }
+  footer h4{color:#fff;font-family:"Noto Sans KR",sans-serif;font-size:16px;margin:0 0 12px}
+  footer a{color:#c9d9e8;text-decoration:none}
+  footer a:hover{color:#fff}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px}
+  footer .f-brand{font-family:"Libre Franklin",sans-serif;font-weight:800;font-size:21px;color:#fff}
+  footer .f-brand span{color:#ff8296}
+  .foot-bar{border-top:1px solid rgba(255,255,255,.14);padding:16px 0;font-size:13px;color:#8fa9c0}
+  .foot-bar .wrap{padding-top:0;padding-bottom:0;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-group">
+      <span>Realty One Group Capital · McLean, VA</span>
+      <a href="tel:+17039285990">☎ 703-928-5990</a>
+      <a href="mailto:k@dwellwashington.com">k@dwellwashington.com</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="langKo" class="active">한국어</button>
+      <button type="button" id="langEn">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <span class="b-name">TechPulse <span>Korea</span></span>
+      <span class="b-sub">Washington Metro Real Estate · The Schneider Team</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <a class="nav-link i18n" href="#paper" data-ko="디지털신문" data-en="Digital Paper">디지털신문</a>
+      <a class="nav-link i18n" href="#columns" data-ko="뉴스 · 칼럼" data-en="News &amp; Columns">뉴스 · 칼럼</a>
+      <a class="nav-link i18n" href="#listings" data-ko="매물" data-en="Listings">매물</a>
+      <a class="nav-link i18n" href="#about" data-ko="팀 소개" data-en="About">팀 소개</a>
+      <a class="nav-link i18n" href="#register" data-ko="등록" data-en="Register">등록</a>
+      <a class="nav-link i18n" href="#subscribe" data-ko="신문 구독" data-en="Subscribe">신문 구독</a>
+      <a class="btn btn-red nav-cta i18n" href="#register" data-ko="무료 상담 신청" data-en="Free Consultation">무료 상담 신청</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="i18n" data-ko="워싱턴 메트로 부동산,<br><span class='accent'>내집장만</span>과 함께하세요" data-en="Washington Metro Real Estate,<br>with <span class='accent'>내집장만</span>">워싱턴 메트로 부동산,<br><span class="accent">내집장만</span>과 함께하세요</h1>
+        <p class="lede i18n" data-ko="The Schneider Team이 전하는 한인 부동산 신문 ‘내집장만’ 디지털판, 부동산 세미나, 최신 뉴스와 주택 관리 정보를 한곳에서 확인하세요." data-en="The Schneider Team's Korean real estate paper 내집장만 — digital editions, seminars, the latest news and home-care guides, all in one place.">The Schneider Team이 전하는 한인 부동산 신문 ‘내집장만’ 디지털판, 부동산 세미나, 최신 뉴스와 주택 관리 정보를 한곳에서 확인하세요.</p>
+        <ul class="hero-points">
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="i18n" data-ko="매주 발행되는 디지털 신문 슬라이드쇼 — 홈페이지에서 바로 넘겨보기" data-en="Weekly digital paper slideshow — flip through it right on the homepage">매주 발행되는 디지털 신문 슬라이드쇼 — 홈페이지에서 바로 넘겨보기</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="i18n" data-ko="한국어 · 영어 이중 언어 서비스" data-en="Full Korean + English bilingual service">한국어 · 영어 이중 언어 서비스</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="i18n" data-ko="주거용 · 상업용 · 스몰비즈니스 매물 상담" data-en="Residential, commercial and small-business guidance">주거용 · 상업용 · 스몰비즈니스 매물 상담</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#paper"><span class="i18n" data-ko="이번 주 신문 보기" data-en="Read This Week's Paper">이번 주 신문 보기</span></a>
+          <a class="btn btn-ghost" href="#subscribe"><span class="i18n" data-ko="신문 구독 신청" data-en="Subscribe to the Paper">신문 구독 신청</span></a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 class="i18n" data-ko="The Schneider Team" data-en="The Schneider Team">The Schneider Team</h3>
+        <p>Realty One Group Capital · McLean, VA</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="num"><span class="count" data-to="12">0</span></div><div class="lbl i18n" data-ko="년 경력 (Years)" data-en="Years of Experience">년 경력 (Years)</div></div>
+          <div class="stat"><div class="num"><span class="count" data-to="11">0</span></div><div class="lbl i18n" data-ko="명 에이전트 (Agents)" data-en="Agents on the Team">명 에이전트 (Agents)</div></div>
+          <div class="stat"><div class="num">2</div><div class="lbl i18n" data-ko="개 언어 (Languages)" data-en="Languages — KO / EN">개 언어 (Languages)</div></div>
+        </div>
+        <p style="margin-top:16px">☎ <a href="tel:+17039285990" style="font-weight:700">703-928-5990</a> · <a href="mailto:k@dwellwashington.com" style="font-weight:700">k@dwellwashington.com</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDESHOW : DIGITAL PAPERS -->
+  <section id="paper">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Digital Paper · 내집장만</span>
+        <h2 class="i18n" data-ko="디지털 신문 슬라이드쇼" data-en="Digital Paper Slideshow">디지털 신문 슬라이드쇼 <span class="demo-tag">SAMPLE</span></h2>
+        <p class="i18n" data-ko="요청하신 홈페이지 슬라이딩 쇼입니다. 실제 WordPress 사이트에서는 각 호의 표지 이미지(PDF 첫 페이지)를 Smart Slider에 올리면 같은 방식으로 자동 재생됩니다. 아래 4개 호는 샘플 표지입니다 — 실제 호 이미지로 교체됩니다." data-en="The homepage sliding show you asked for. On the live WordPress site, each issue's cover (first page of the PDF) goes into Smart Slider and plays exactly like this. The four covers below are samples — they will be replaced with your real issues.">요청하신 홈페이지 슬라이딩 쇼입니다. 실제 WordPress 사이트에서는 각 호의 표지 이미지(PDF 첫 페이지)를 Smart Slider에 올리면 같은 방식으로 자동 재생됩니다. 아래 4개 호는 샘플 표지입니다 — 실제 호 이미지로 교체됩니다.</p>
+      </div>
+
+      <div class="show-shell">
+        <div>
+          <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Digital paper slideshow">
+            <div class="track" id="track">
+
+              <div class="slide active" role="group" aria-label="Issue 1 of 4">
+                <div class="cover">
+                  <div class="masthead"><div class="paper-name">내집장만</div><div class="paper-sub">Washington Metro Real Estate Weekly</div></div>
+                  <div class="issue-row"><span>제 214호</span><span>샘플 표지</span></div>
+                  <div class="headline">워싱턴 메트로 주택 시장,<br>연말 동향과 전망</div>
+                  <div class="photo-block" style="background:#0c2d4d">McLean · Vienna · Great Falls</div>
+                  <div class="cols"><div><div class="bar red"></div><div class="bar" style="margin-top:7px"></div><div class="bar short" style="margin-top:7px"></div></div>
+                  <div><div class="bar"></div><div class="bar short" style="margin-top:7px"></div><div class="bar" style="margin-top:7px"></div></div></div>
+                  <div class="foot">The Schneider Team · Realty One Group Capital</div>
+                </div>
+                <div class="slide-body">
+                  <span class="issue-tag">최신호 · Latest Issue</span>
+                  <h3>제 214호 — 시장 동향 특집</h3>
+                  <p>이번 호에서는 워싱턴 메트로 지역의 연말 주택 시장 동향과 금리 변화가 매수·매도에 미치는 영향을 정리했습니다.</p>
+                  <ul><li>지역별 거래 동향 요약</li><li>금리 전망과 구매 전략</li><li>판매 전 준비 체크리스트</li></ul>
+                  <div class="spacer"></div>
+                  <a class="btn btn-navy" href="#subscribe">이 호 받아보기</a>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-label="Issue 2 of 4">
+                <div class="cover">
+                  <div class="masthead"><div class="paper-name">내집장만</div><div class="paper-sub">Washington Metro Real Estate Weekly</div></div>
+                  <div class="issue-row"><span>제 213호</span><span>샘플 표지</span></div>
+                  <div class="headline">첫 주택 구매자를 위한<br>단계별 가이드</div>
+                  <div class="photo-block" style="background:#7a5a17">Arlington · Alexandria · Fairfax</div>
+                  <div class="cols"><div><div class="bar red"></div><div class="bar" style="margin-top:7px"></div><div class="bar short" style="margin-top:7px"></div></div>
+                  <div><div class="bar"></div><div class="bar short" style="margin-top:7px"></div><div class="bar" style="margin-top:7px"></div></div></div>
+                  <div class="foot">The Schneider Team · Realty One Group Capital</div>
+                </div>
+                <div class="slide-body">
+                  <span class="issue-tag">구매 가이드 · Buyer Guide</span>
+                  <h3>제 213호 — 첫 구매 가이드</h3>
+                  <p>사전 승인부터 클로징까지, 처음 집을 사는 분들이 가장 많이 묻는 질문을 단계별로 풀어 썼습니다.</p>
+                  <ul><li>모기지 사전 승인 준비물</li><li>오퍼 작성 시 주의점</li><li>인스펙션과 감정평가 이해하기</li></ul>
+                  <div class="spacer"></div>
+                  <a class="btn btn-navy" href="#subscribe">이 호 받아보기</a>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-label="Issue 3 of 4">
+                <div class="cover">
+                  <div class="masthead"><div class="paper-name">내집장만</div><div class="paper-sub">Washington Metro Real Estate Weekly</div></div>
+                  <div class="issue-row"><span>제 212호</span><span>샘플 표지</span></div>
+                  <div class="headline">상업용 부동산과<br>스몰비즈니스 매매</div>
+                  <div class="photo-block" style="background:#5d1f26">Annandale · Centreville · Tysons</div>
+                  <div class="cols"><div><div class="bar red"></div><div class="bar" style="margin-top:7px"></div><div class="bar short" style="margin-top:7px"></div></div>
+                  <div><div class="bar"></div><div class="bar short" style="margin-top:7px"></div><div class="bar" style="margin-top:7px"></div></div></div>
+                  <div class="foot">The Schneider Team · Realty One Group Capital</div>
+                </div>
+                <div class="slide-body">
+                  <span class="issue-tag">상업용 · Commercial</span>
+                  <h3>제 212호 — 상업용 · 비즈니스 특집</h3>
+                  <p>상가 매매와 스몰비즈니스 인수 시 확인해야 할 임대 조건, 매출 검증, 라이선스 이전 절차를 다뤘습니다.</p>
+                  <ul><li>리스 조건 읽는 법</li><li>비즈니스 매출 검증 방법</li><li>매매 절차와 소요 기간</li></ul>
+                  <div class="spacer"></div>
+                  <a class="btn btn-navy" href="#subscribe">이 호 받아보기</a>
+                </div>
+              </div>
+
+              <div class="slide" role="group" aria-label="Issue 4 of 4">
+                <div class="cover">
+                  <div class="masthead"><div class="paper-name">내집장만</div><div class="paper-sub">Washington Metro Real Estate Weekly</div></div>
+                  <div class="issue-row"><span>제 211호</span><span>샘플 표지</span></div>
+                  <div class="headline">겨울철 주택 관리,<br>지금 점검할 10가지</div>
+                  <div class="photo-block" style="background:#274d3d">Bethesda · Rockville · Falls Church</div>
+                  <div class="cols"><div><div class="bar red"></div><div class="bar" style="margin-top:7px"></div><div class="bar short" style="margin-top:7px"></div></div>
+                  <div><div class="bar"></div><div class="bar short" style="margin-top:7px"></div><div class="bar" style="margin-top:7px"></div></div></div>
+                  <div class="foot">The Schneider Team · Realty One Group Capital</div>
+                </div>
+                <div class="slide-body">
+                  <span class="issue-tag">주택 관리 · Home Care</span>
+                  <h3>제 211호 — 주택 관리 특집</h3>
+                  <p>난방, 배관 동파 예방, 지붕과 거터 점검까지 — 겨울이 오기 전에 끝내야 할 집 관리 항목을 모았습니다.</p>
+                  <ul><li>동파 예방과 배관 보온</li><li>히팅 시스템 점검 시기</li><li>판매 가치를 높이는 관리 습관</li></ul>
+                  <div class="spacer"></div>
+                  <a class="btn btn-navy" href="#subscribe">이 호 받아보기</a>
+                </div>
+              </div>
+
+            </div>
+            <div class="dots" id="dots" role="tablist" aria-label="Choose issue"></div>
+            <div class="stage-controls">
+              <button class="arrow-btn" id="prevBtn" aria-label="Previous issue"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button class="arrow-btn" id="playBtn" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <button class="arrow-btn" id="nextBtn" aria-label="Next issue"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+        </div>
+
+        <div class="show-side">
+          <div class="thumb-list" id="thumbList" aria-label="All issues"></div>
+          <div class="side-card">
+            <h3 class="i18n" data-ko="신문을 이메일로 받아보세요" data-en="Get the paper by email">신문을 이메일로 받아보세요</h3>
+            <p class="i18n" data-ko="구독 신청을 하시면 새 호가 나올 때마다 이메일로 보내드립니다. 회사명과 성함만 입력하시면 됩니다." data-en="Subscribe and each new issue is emailed to you. Just your company name and your name.">구독 신청을 하시면 새 호가 나올 때마다 이메일로 보내드립니다. 회사명과 성함만 입력하시면 됩니다.</p>
+            <a class="btn btn-red" href="#subscribe"><span class="i18n" data-ko="구독 신청하기" data-en="Subscribe Now">구독 신청하기</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK LINKS -->
+  <section class="section-soft" style="padding:44px 0">
+    <div class="wrap">
+      <div class="quick">
+        <a href="#columns"><span class="q-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg></span><span><strong class="i18n" data-ko="부동산 세미나" data-en="Real Estate Seminar">부동산 세미나</strong><span class="i18n" data-ko="다가오는 세미나 일정과 지난 자료" data-en="Upcoming seminars and past materials">다가오는 세미나 일정과 지난 자료</span></span></a>
+        <a href="#listings"><span class="q-ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg></span><span><strong class="i18n" data-ko="매물 보기" data-en="View Listings">매물 보기</strong><span class="i18n" data-ko="주거용 · 상업용 · 스몰비즈니스" data-en="Residential · Commercial · Small Business">주거용 · 상업용 · 스몰비즈니스</span></span></a>
+        <a href="#register"><span class="q-ic"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg></span><span><strong class="i18n" data-ko="무료 주택 평가 / 리포트" data-en="Free Valuation / Report">무료 주택 평가 / 리포트</strong><span class="i18n" data-ko="등록 폼에 파일 첨부도 가능합니다" data-en="File upload is available on the form">등록 폼에 파일 첨부도 가능합니다</span></span></a>
+        <a href="#guides"><span class="q-ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM9 12h6M9 16h6"/></svg></span><span><strong class="i18n" data-ko="도움말 가이드" data-en="Helpful Guides">도움말 가이드</strong><span class="i18n" data-ko="이메일 만들기 · 사이트 수정 방법" data-en="Domain email + how to edit the site">이메일 만들기 · 사이트 수정 방법</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTING COLUMNS -->
+  <section id="columns">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">News · Seminar · Home Care</span>
+        <h2 class="i18n" data-ko="포스팅 칼럼" data-en="Posting Columns">포스팅 칼럼</h2>
+        <p class="i18n" data-ko="현재 사이트와 같은 3개 칼럼 구성입니다. 실제 사이트에서는 WordPress ‘글(Posts)’에 올린 글이 카테고리별로 이 칼럼에 자동 표시됩니다. 요청대로 AI 생성 글은 올리지 않으며, 아래 항목은 칼럼 레이아웃을 보여주는 자리 표시입니다." data-en="The same three-column layout as your current site. On the live site, anything you publish under WordPress Posts appears here automatically by category. As requested, no AI-generated posts — the items below are layout placeholders only.">현재 사이트와 같은 3개 칼럼 구성입니다. 실제 사이트에서는 WordPress ‘글(Posts)’에 올린 글이 카테고리별로 이 칼럼에 자동 표시됩니다. 요청대로 AI 생성 글은 올리지 않으며, 아래 항목은 칼럼 레이아웃을 보여주는 자리 표시입니다.</p>
+      </div>
+      <div class="columns">
+        <article class="col-card">
+          <div class="col-head">
+            <h3 class="i18n" data-ko="부동산 뉴스" data-en="Real Estate News">부동산 뉴스</h3>
+            <p>Real Estate News · 시장 동향과 정책 소식</p>
+          </div>
+          <ul class="post-list">
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 01</span><span class="p-title i18n" data-ko="여기에 최신 뉴스 글 제목이 표시됩니다" data-en="Your latest news post title appears here">여기에 최신 뉴스 글 제목이 표시됩니다</span><span class="p-note">WordPress → 글 → 새 글 추가로 작성</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 02</span><span class="p-title i18n" data-ko="금리 · 정책 관련 글 자리" data-en="Rates &amp; policy post slot">금리 · 정책 관련 글 자리</span><span class="p-note">카테고리: 부동산 뉴스</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 03</span><span class="p-title i18n" data-ko="지역 시장 동향 글 자리" data-en="Local market update slot">지역 시장 동향 글 자리</span><span class="p-note">카테고리: 부동산 뉴스</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 04</span><span class="p-title i18n" data-ko="거래 사례 · 통계 글 자리" data-en="Sales &amp; statistics post slot">거래 사례 · 통계 글 자리</span><span class="p-note">카테고리: 부동산 뉴스</span></a></li>
+          </ul>
+          <div class="col-foot"><a href="#columns">뉴스 전체 보기 →</a></div>
+        </article>
+
+        <article class="col-card">
+          <div class="col-head navy">
+            <h3 class="i18n" data-ko="부동산 세미나" data-en="Real Estate Seminar">부동산 세미나</h3>
+            <p>Seminar · 일정 안내와 세미나 자료</p>
+          </div>
+          <ul class="post-list">
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 01</span><span class="p-title i18n" data-ko="다음 세미나 일정 안내 글 자리" data-en="Next seminar announcement slot">다음 세미나 일정 안내 글 자리</span><span class="p-note">날짜 · 장소 · 신청 방법 포함</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 02</span><span class="p-title i18n" data-ko="지난 세미나 자료 글 자리" data-en="Past seminar materials slot">지난 세미나 자료 글 자리</span><span class="p-note">카테고리: 세미나</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 03</span><span class="p-title i18n" data-ko="세미나 질의응답 정리 글 자리" data-en="Seminar Q&amp;A recap slot">세미나 질의응답 정리 글 자리</span><span class="p-note">카테고리: 세미나</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 04</span><span class="p-title i18n" data-ko="강연 · 발표 슬라이드 글 자리" data-en="Presentation slides post slot">강연 · 발표 슬라이드 글 자리</span><span class="p-note">카테고리: 세미나</span></a></li>
+          </ul>
+          <div class="col-foot"><a href="#columns">세미나 전체 보기 →</a></div>
+        </article>
+
+        <article class="col-card">
+          <div class="col-head gold">
+            <h3 class="i18n" data-ko="주택 관리" data-en="Home Management">주택 관리</h3>
+            <p>Home Management · 집 관리 팁과 가이드</p>
+          </div>
+          <ul class="post-list">
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 01</span><span class="p-title i18n" data-ko="계절별 주택 점검 글 자리" data-en="Seasonal home-check post slot">계절별 주택 점검 글 자리</span><span class="p-note">카테고리: 주택 관리</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 02</span><span class="p-title i18n" data-ko="수리 · 유지보수 가이드 글 자리" data-en="Repair &amp; maintenance guide slot">수리 · 유지보수 가이드 글 자리</span><span class="p-note">카테고리: 주택 관리</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 03</span><span class="p-title i18n" data-ko="판매 전 집 단장 팁 글 자리" data-en="Pre-sale staging tips slot">판매 전 집 단장 팁 글 자리</span><span class="p-note">카테고리: 주택 관리</span></a></li>
+            <li><a class="post-item" href="#columns"><span class="p-date">POST SLOT 04</span><span class="p-title i18n" data-ko="에너지 절약 · 설비 관리 글 자리" data-en="Energy &amp; systems care slot">에너지 절약 · 설비 관리 글 자리</span><span class="p-note">카테고리: 주택 관리</span></a></li>
+          </ul>
+          <div class="col-foot"><a href="#columns">주택 관리 전체 보기 →</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS (manual, no IDX / no map) -->
+  <section id="listings" class="section-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Listings · No IDX / No Map</span>
+        <h2 class="i18n" data-ko="매물 미리보기" data-en="Listings Preview">매물 미리보기 <span class="demo-tag">SAMPLE LAYOUT</span></h2>
+        <p class="i18n" data-ko="요청대로 카운티 IDX와 지도는 넣지 않았습니다. 실제 사이트에서는 매물을 직접 등록하는 수동 매물 카드로 운영되며, 아래는 카드 레이아웃 샘플입니다." data-en="As requested, no county IDX and no map. On the live site these are manual listing cards you add yourself — below is the card layout sample.">요청대로 카운티 IDX와 지도는 넣지 않았습니다. 실제 사이트에서는 매물을 직접 등록하는 수동 매물 카드로 운영되며, 아래는 카드 레이아웃 샘플입니다.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Listing type">
+        <button class="tab-btn active" data-filter="residential" role="tab" aria-selected="true">주거용 Residential</button>
+        <button class="tab-btn" data-filter="commercial" role="tab" aria-selected="false">상업용 Commercial</button>
+        <button class="tab-btn" data-filter="business" role="tab" aria-selected="false">스몰비즈니스 Small Business</button>
+        <button class="tab-btn" data-filter="sold" role="tab" aria-selected="false">최근 · 판매완료 Recent / Sold</button>
+      </div>
+      <div class="listing-grid" id="listingGrid"></div>
+      <p class="form-note" style="margin-top:16px">※ 샘플 카드입니다. 실제 매물 사진·가격·주소는 WordPress에서 직접 등록한 내용으로 교체됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div>
+          <span class="kicker">About the Team</span>
+          <h2 class="i18n" data-ko="워싱턴 메트로 한인 부동산의<br>든든한 파트너" data-en="Your Korean-language real estate<br>partner in the Washington Metro">워싱턴 메트로 한인 부동산의<br>든든한 파트너</h2>
+          <div class="body-txt">
+            <p>The Schneider Team은 Realty One Group Capital 소속으로, McLean을 거점으로 워싱턴 메트로 전역의 한인 고객에게 주거용·상업용 부동산 서비스를 한국어로 제공합니다.</p>
+            <p>주간 신문 ‘내집장만’을 통해 시장 소식과 실용 정보를 꾸준히 전하고, 정기 세미나로 구매·판매 과정 전반을 알기 쉽게 안내합니다.</p>
+          </div>
+          <div class="big-stats">
+            <div class="big-stat"><div class="num"><span class="count" data-to="12">0</span></div><div class="lbl">년 경력 · Years</div></div>
+            <div class="big-stat"><div class="num"><span class="count" data-to="11">0</span></div><div class="lbl">명 에이전트 · Agents</div></div>
+            <div class="big-stat"><div class="num">VA·MD·DC</div><div class="lbl">서비스 지역 · Areas</div></div>
+            <div class="big-stat"><div class="num">KO·EN</div><div class="lbl">이중 언어 · Bilingual</div></div>
+          </div>
+        </div>
+        <div class="team-card">
+          <h3 class="i18n" data-ko="연락처 · Contact" data-en="Contact">연락처 · Contact</h3>
+          <div class="team-row"><span>팀</span><strong>The Schneider Team</strong></div>
+          <div class="team-row"><span>소속</span><strong>Realty One Group Capital</strong></div>
+          <div class="team-row"><span>위치</span><strong>McLean, VA</strong></div>
+          <div class="team-row"><span>전화</span><strong><a href="tel:+17039285990">703-928-5990</a></strong></div>
+          <div class="team-row"><span>이메일</span><strong><a href="mailto:k@dwellwashington.com">k@dwellwashington.com</a></strong></div>
+          <div class="team-row"><span>도메인</span><strong>techpulsekorea.com</strong></div>
+          <a class="btn btn-red" href="#register" style="margin-top:18px;width:100%">상담 · 등록 신청하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION FORM -->
+  <section id="register" class="section-soft">
+    <div class="wrap">
+      <div class="form-grid">
+        <div>
+          <span class="kicker">Registration · 등록</span>
+          <h2 style="font-size:clamp(26px,4vw,36px);font-weight:900" class="i18n" data-ko="등록 신청" data-en="Registration">등록 신청</h2>
+          <p style="color:var(--muted);margin-top:12px" class="i18n" data-ko="회사명과 개인 정보를 입력하고 필요한 파일을 첨부해 주세요. 실제 WordPress 사이트에서는 제출 즉시 입력 내용이 이메일로 발송되고, 첨부 파일도 함께 전달됩니다." data-en="Enter your company and personal details and attach any files. On the live WordPress site, each submission is emailed to the team right away, with the attachments included.">회사명과 개인 정보를 입력하고 필요한 파일을 첨부해 주세요. 실제 WordPress 사이트에서는 제출 즉시 입력 내용이 이메일로 발송되고, 첨부 파일도 함께 전달됩니다.</p>
+          <div class="steps" style="margin-top:20px">
+            <div class="step"><span class="n"></span><div><h4>1. 정보 입력</h4><p>회사명, 성함, 연락처를 입력합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>2. 파일 첨부 (선택)</h4><p>신분증, 사업자 관련 서류 등 필요한 파일을 올립니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>3. 제출 → 이메일 발송</h4><p>제출이 완료되면 담당자에게 이메일이 자동 발송됩니다.</p></div></div>
+          </div>
+        </div>
+        <form class="card" id="regForm" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="regCompany">회사명 · Company Name <span class="req">*</span></label><input id="regCompany" name="company" type="text" required autocomplete="organization" placeholder="예: ABC Realty LLC" /></div>
+            <div class="field"><label for="regName">성함 · Full Name <span class="req">*</span></label><input id="regName" name="name" type="text" required autocomplete="name" placeholder="홍길동 / John Kim" /></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label for="regEmail">이메일 · Email <span class="req">*</span></label><input id="regEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></div>
+            <div class="field"><label for="regPhone">전화번호 · Phone</label><input id="regPhone" name="phone" type="tel" autocomplete="tel" placeholder="703-000-0000" /></div>
+          </div>
+          <div class="field"><label for="regType">등록 구분 · Type</label>
+            <select id="regType" name="type"><option>일반 등록 · General</option><option>매수 상담 · Buyer</option><option>매도 상담 · Seller</option><option>상업용 · Commercial</option><option>스몰비즈니스 · Small Business</option></select></div>
+          <div class="field"><label for="regFiles">파일 첨부 · File Upload</label>
+            <input id="regFiles" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" />
+            <p class="hint" id="fileHint">PDF, JPG, PNG, DOC 파일 가능 · 파일당 최대 10MB (실제 사이트 기준)</p></div>
+          <div class="field"><label for="regMsg">메시지 · Message</label><textarea id="regMsg" name="message" placeholder="문의 내용을 간단히 적어 주세요."></textarea></div>
+          <button class="btn btn-red" type="submit" style="width:100%">등록 제출하기 · Submit Registration</button>
+          <p class="form-note">이 데모에서는 제출 내용이 이 기기에 저장되지 않으며, 아래 ‘이메일로 보내기’ 링크로 내용을 바로 메일 앱에서 발송할 수 있습니다. 실제 WordPress 사이트에서는 폼 제출 시 k@dwellwashington.com 으로 자동 이메일이 발송됩니다.</p>
+          <div class="success" id="regSuccess" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBSCRIPTION FORM -->
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="form-grid">
+        <div>
+          <span class="kicker">Paper Subscription · 신문 구독</span>
+          <h2 style="font-size:clamp(26px,4vw,36px);font-weight:900" class="i18n" data-ko="신문 구독 신청" data-en="Paper Subscription">신문 구독 신청</h2>
+          <p style="color:var(--muted);margin-top:12px" class="i18n" data-ko="‘내집장만’ 종이신문 / 디지털 신문 구독 신청 페이지입니다. 회사명과 성함만 입력하시면 신청이 완료되고, 완료 즉시 담당자에게 이메일이 발송됩니다." data-en="Subscribe to the 내집장만 print / digital paper. Just a company name and an individual name — on completion, an email is sent to the team right away.">‘내집장만’ 종이신문 / 디지털 신문 구독 신청 페이지입니다. 회사명과 성함만 입력하시면 신청이 완료되고, 완료 즉시 담당자에게 이메일이 발송됩니다.</p>
+          <div class="steps" style="margin-top:20px">
+            <div class="step"><span class="n"></span><div><h4>회사명 입력</h4><p>소속 회사나 상호를 입력합니다. 개인 구독은 ‘개인’으로 적어 주세요.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>성함 · 연락처 입력</h4><p>받으실 분 성함과 이메일(디지털) 또는 주소(종이신문)를 입력합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>신청 완료 → 이메일 발송</h4><p>신청이 접수되면 담당자에게 이메일이 자동 발송됩니다.</p></div></div>
+          </div>
+        </div>
+        <form class="card" id="subForm" novalidate>
+          <div class="f-row">
+            <div class="field"><label for="subCompany">회사명 · Company Name <span class="req">*</span></label><input id="subCompany" name="company" type="text" required autocomplete="organization" placeholder="예: ABC Mart / 개인" /></div>
+            <div class="field"><label for="subName">성함 · Individual Name <span class="req">*</span></label><input id="subName" name="name" type="text" required autocomplete="name" placeholder="홍길동 / John Kim" /></div>
+          </div>
+          <div class="f-row">
+            <div class="field"><label for="subEmail">이메일 · Email <span class="req">*</span></label><input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></div>
+            <div class="field"><label for="subPhone">전화번호 · Phone</label><input id="subPhone" name="phone" type="tel" autocomplete="tel" placeholder="703-000-0000" /></div>
+          </div>
+          <div class="field"><label for="subFormat">구독 형태 · Format</label>
+            <select id="subFormat" name="format"><option>디지털 신문 (이메일) · Digital</option><option>종이신문 (우편) · Print</option><option>둘 다 · Both</option></select></div>
+          <div class="field"><label for="subAddr">배송 주소 · Mailing Address (종이신문 선택 시)</label><textarea id="subAddr" name="address" style="min-height:64px" placeholder="Street, City, State, ZIP"></textarea></div>
+          <button class="btn btn-navy" type="submit" style="width:100%">구독 신청하기 · Subscribe</button>
+          <p class="form-note">실제 WordPress 사이트에서는 신청 완료 시 k@dwellwashington.com 으로 자동 이메일이 발송됩니다. 이 데모에서는 아래 링크로 메일 앱에서 바로 보낼 수 있습니다.</p>
+          <div class="success" id="subSuccess" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="guides" class="section-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Guides · 안내</span>
+        <h2 class="i18n" data-ko="도메인 이메일 &amp; 사이트 수정 가이드" data-en="Domain Email &amp; Editing Guides">도메인 이메일 &amp; 사이트 수정 가이드</h2>
+        <p>요청하신 두 가지 안내를 데모에 함께 넣었습니다. 실제 납품 시에도 같은 내용을 문서로 드립니다.</p>
+      </div>
+      <div class="columns two">
+        <article class="col-card" style="padding:24px">
+          <h3 style="font-size:19px;margin-bottom:6px">✉ @techpulsekorea.com 이메일 만들기 (DreamHost)</h3>
+          <p style="color:var(--muted);font-size:14.5px">DreamHost 패널에서 도메인 이메일 주소를 만드는 순서입니다.</p>
+          <div class="steps" style="margin-top:8px">
+            <div class="step"><span class="n"></span><div><h4>DreamHost 패널 로그인</h4><p>panel.dreamhost.com 에 로그인합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>Mail → Manage Email 이동</h4><p>왼쪽 메뉴에서 <code>Mail</code> → <code>Manage Email</code> 을 엽니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>Create New Email Address 클릭</h4><p>도메인에서 <code>techpulsekorea.com</code> 을 선택합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>주소와 비밀번호 설정</h4><p>예: <code>info@techpulsekorea.com</code>, <code>k@techpulsekorea.com</code> — 비밀번호를 정하고 저장합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>메일 확인 방법</h4><p>webmail.dreamhost.com 에서 바로 확인하거나, Gmail/Outlook에 IMAP으로 연결해 사용합니다. (IMAP: imap.dreamhost.com, SMTP: smtp.dreamhost.com)</p></div></div>
+          </div>
+        </article>
+        <article class="col-card" style="padding:24px">
+          <h3 style="font-size:19px;margin-bottom:6px">✎ 직접 글 올리고 수정하기 (WordPress)</h3>
+          <p style="color:var(--muted);font-size:14.5px">납품 후 받으실 관리자 계정으로 직접 운영하실 수 있습니다.</p>
+          <div class="steps" style="margin-top:8px">
+            <div class="step"><span class="n"></span><div><h4>관리자 로그인</h4><p><code>techpulsekorea.com/wp-admin</code> 에서 납품 시 드리는 관리자 아이디로 로그인합니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>새 글 올리기</h4><p><code>글 → 새 글 추가</code>에서 제목·본문·사진을 넣고, 카테고리(뉴스/세미나/주택 관리)를 선택하면 홈페이지 해당 칼럼에 자동 표시됩니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>새 신문 호 올리기</h4><p>신문 PDF를 <code>미디어 → 새로 추가</code>로 올리고, 표지 이미지를 슬라이더(Smart Slider)에 추가하면 홈페이지 슬라이드쇼에 나타납니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>페이지 수정하기</h4><p><code>페이지</code> 메뉴에서 원하는 페이지를 열어 Elementor로 글과 사진을 바꾸고 <code>업데이트</code>를 누릅니다.</p></div></div>
+            <div class="step"><span class="n"></span><div><h4>폼 접수 확인</h4><p>등록·구독 신청은 이메일로도 오고, WordPress 안 <code>Fluent Forms → Entries</code> 에서도 모아 볼 수 있습니다. 첨부 파일도 거기서 내려받습니다.</p></div></div>
+          </div>
+        </article>
+      </div>
+      <div class="side-card" style="margin-top:20px">
+        <h3>납품 구성 요약 · What the live rebuild includes</h3>
+        <p>WordPress (DreamHost, techpulsekorea.com) · 테마 Astra/Kadence + Elementor · 슬라이드쇼 Smart Slider 3 · 폼 Fluent Forms (파일 업로드 + 이메일 알림 + 접수 저장) · 수동 매물 카드 (IDX/지도 없음) · 실제 기존 글만 이전, AI 생성 글 없음 · 관리자 계정 + 위 두 가이드 문서 함께 전달.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="f-brand">TechPulse <span>Korea</span></div>
+      <p style="margin-top:10px;font-size:14.5px;max-width:38ch">Washington Metro Real Estate · The Schneider Team<br>Realty One Group Capital · McLean, VA</p>
+    </div>
+    <div>
+      <h4>바로가기</h4>
+      <ul>
+        <li><a href="#paper">디지털 신문 내집장만</a></li>
+        <li><a href="#columns">뉴스 · 세미나 · 주택 관리</a></li>
+        <li><a href="#listings">매물 보기</a></li>
+        <li><a href="#about">팀 소개</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>신청 · 연락</h4>
+      <ul>
+        <li><a href="#register">등록 신청 (파일 첨부)</a></li>
+        <li><a href="#subscribe">신문 구독 신청</a></li>
+        <li><a href="tel:+17039285990">☎ 703-928-5990</a></li>
+        <li><a href="mailto:k@dwellwashington.com">k@dwellwashington.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bar"><div class="wrap"><span>© The Schneider Team · Realty One Group Capital</span><span>techpulsekorea.com — 데모 미리보기</span></div></div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = $("#menuBtn"), mainNav = $("#mainNav");
+  menuBtn.addEventListener("click", function(){
+    var open = mainNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $$(".nav-link, .nav-cta", mainNav).forEach(function(a){
+    a.addEventListener("click", function(){ mainNav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); });
+  });
+
+  /* ---------- language toggle (nav + key headings) ---------- */
+  var langKo = $("#langKo"), langEn = $("#langEn");
+  function setLang(lang){
+    $$(".i18n").forEach(function(el){
+      var v = el.getAttribute("data-" + lang);
+      if (v) el.innerHTML = v;
+    });
+    langKo.classList.toggle("active", lang === "ko");
+    langEn.classList.toggle("active", lang === "en");
+    document.documentElement.lang = lang === "ko" ? "ko" : "en";
+  }
+  langKo.addEventListener("click", function(){ setLang("ko"); });
+  langEn.addEventListener("click", function(){ setLang("en"); });
+
+  /* ---------- slideshow ---------- */
+  var track = $("#track"), slides = $$(".slide", track), dotsBox = $("#dots"), thumbList = $("#thumbList");
+  var idx = 0, timer = null, progressTimer = null, DELAY = 5000, playing = true;
+  var thumbData = [
+    {no:"214", label:"시장 동향 특집", sub:"최신호 · Latest"},
+    {no:"213", label:"첫 구매 가이드", sub:"구매 가이드"},
+    {no:"212", label:"상업용 · 비즈니스 특집", sub:"상업용 · Commercial"},
+    {no:"211", label:"주택 관리 특집", sub:"주택 관리 · Home Care"}
+  ];
+  slides.forEach(function(_, i){
+    var d = document.createElement("button");
+    d.className = "dot" + (i===0 ? " active" : ""); d.type = "button";
+    d.setAttribute("role","tab"); d.setAttribute("aria-label","Go to issue " + (i+1));
+    d.addEventListener("click", function(){ goTo(i); restart(); });
+    dotsBox.appendChild(d);
+    var t = document.createElement("button");
+    t.className = "thumb" + (i===0 ? " active" : ""); t.type = "button";
+    t.innerHTML = '<span class="t-badge"><small>내집장만</small>' + thumbData[i].no + '</span>' +
+      '<span class="t-txt"><strong>제 ' + thumbData[i].no + '호 — ' + thumbData[i].label + '</strong><span>' + thumbData[i].sub + '</span></span>';
+    t.addEventListener("click", function(){ goTo(i); restart(); });
+    thumbList.appendChild(t);
+  });
+  var dots = $$(".dot", dotsBox), thumbs = $$(".thumb", thumbList);
+  var progressBar = $("#progressBar");
+  function goTo(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function(s, j){ s.classList.toggle("active", j===idx); });
+    dots.forEach(function(d, j){ d.classList.toggle("active", j===idx); });
+    thumbs.forEach(function(t, j){ t.classList.toggle("active", j===idx); });
+  }
+  function runProgress(){
+    if (progressTimer) cancelAnimationFrame(progressTimer);
+    var start = null;
+    function step(ts){
+      if (!playing) return;
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / DELAY, 1);
+      progressBar.style.width = (p*100) + "%";
+      if (p < 1) progressTimer = requestAnimationFrame(step);
+    }
+    progressTimer = requestAnimationFrame(step);
+  }
+  function start(){ stop(); if (!playing) return; runProgress(); timer = setInterval(function(){ goTo(idx+1); runProgress(); }, DELAY); }
+  function stop(){ if (timer) clearInterval(timer); timer = null; if (progressTimer) cancelAnimationFrame(progressTimer); }
+  function restart(){ if (playing) start(); }
+  $("#nextBtn").addEventListener("click", function(){ goTo(idx+1); restart(); });
+  $("#prevBtn").addEventListener("click", function(){ goTo(idx-1); restart(); });
+  var playBtn = $("#playBtn"), playIcon = $("#playIcon");
+  playBtn.addEventListener("click", function(){
+    playing = !playing;
+    playBtn.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+    playIcon.innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5l11 7-11 7z"/>';
+    if (playing) start(); else { stop(); progressBar.style.width = "0%"; }
+  });
+  var stage = $("#stage");
+  stage.addEventListener("mouseenter", function(){ if (playing) stop(); });
+  stage.addEventListener("mouseleave", function(){ if (playing) start(); });
+  var touchX = null;
+  stage.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+  stage.addEventListener("touchend", function(e){
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40){ goTo(idx + (dx < 0 ? 1 : -1)); restart(); }
+    touchX = null;
+  }, {passive:true});
+  document.addEventListener("keydown", function(e){
+    var r = stage.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.key === "ArrowRight"){ goTo(idx+1); restart(); }
+    if (e.key === "ArrowLeft"){ goTo(idx-1); restart(); }
+  });
+  start();
+
+  /* ---------- counters ---------- */
+  var counters = $$(".count"), counted = false;
+  function runCounters(){
+    if (counted) return; counted = true;
+    counters.forEach(function(el){
+      var to = parseInt(el.getAttribute("data-to"), 10), t0 = null;
+      function step(ts){ if (t0===null) t0 = ts; var p = Math.min((ts-t0)/1100, 1); el.textContent = Math.round(to * p); if (p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ runCounters(); io.disconnect(); } }); }, {threshold:.3});
+    if (counters.length) io.observe(counters[0]);
+  } else runCounters();
+
+  /* ---------- listings tabs ---------- */
+  var listings = {
+    residential: [
+      {price:"$ —", addr:"주거용 매물 카드 01", meta:"침실 · 욕실 · 면적 — 등록 시 입력", bg:"#33566e", badge:"Residential"},
+      {price:"$ —", addr:"주거용 매물 카드 02", meta:"타운홈 / 싱글홈 — 등록 시 입력", bg:"#476b57", badge:"Residential"},
+      {price:"$ —", addr:"주거용 매물 카드 03", meta:"콘도 — 등록 시 입력", bg:"#5d5340", badge:"Residential"}
+    ],
+    commercial: [
+      {price:"$ —", addr:"상업용 매물 카드 01", meta:"상가 / 오피스 — 등록 시 입력", bg:"#54455e", badge:"Commercial"},
+      {price:"$ —", addr:"상업용 매물 카드 02", meta:"임대 조건 — 등록 시 입력", bg:"#33566e", badge:"Commercial"},
+      {price:"$ —", addr:"상업용 매물 카드 03", meta:"위치 · 면적 — 등록 시 입력", bg:"#6e3a35", badge:"Commercial"}
+    ],
+    business: [
+      {price:"$ —", addr:"스몰비즈니스 카드 01", meta:"업종 · 매출 — 등록 시 입력", bg:"#476b57", badge:"Small Business"},
+      {price:"$ —", addr:"스몰비즈니스 카드 02", meta:"리스 조건 — 등록 시 입력", bg:"#5d5340", badge:"Small Business"},
+      {price:"$ —", addr:"스몰비즈니스 카드 03", meta:"인수 조건 — 등록 시 입력", bg:"#54455e", badge:"Small Business"}
+    ],
+    sold: [
+      {price:"SOLD", addr:"최근 거래 카드 01", meta:"판매 완료 — 등록 시 입력", bg:"#6e3a35", badge:"Sold"},
+      {price:"SOLD", addr:"최근 거래 카드 02", meta:"판매 완료 — 등록 시 입력", bg:"#33566e", badge:"Sold"},
+      {price:"$ —", addr:"신규 매물 카드 03", meta:"최근 등록 — 등록 시 입력", bg:"#476b57", badge:"New"}
+    ]
+  };
+  var grid = $("#listingGrid");
+  function renderListings(key){
+    grid.innerHTML = listings[key].map(function(l){
+      return '<article class="listing"><div class="l-photo" style="background:' + l.bg + '"><span class="l-badge">' + l.badge + ' · 사진 자리</span></div>' +
+        '<div class="l-body"><div class="l-price">' + l.price + '</div><div class="l-addr">' + l.addr + '</div><div class="l-meta">' + l.meta + '</div></div></article>';
+    }).join("");
+  }
+  $$(".tab-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      $$(".tab-btn").forEach(function(x){ x.classList.remove("active"); x.setAttribute("aria-selected","false"); });
+      b.classList.add("active"); b.setAttribute("aria-selected","true");
+      renderListings(b.getAttribute("data-filter"));
+    });
+  });
+  renderListings("residential");
+
+  /* ---------- forms ---------- */
+  var NOTIFY = "k@dwellwashington.com";
+  function handleForm(formId, successId, subject){
+    var form = document.getElementById(formId), box = document.getElementById(successId);
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!form.checkValidity()){ form.reportValidity(); return; }
+      var data = new FormData(form), lines = [];
+      data.forEach(function(v, k){ if (typeof v === "string" && v.trim()) lines.push(k + ": " + v); });
+      var fileInput = form.querySelector('input[type="file"]');
+      var fileNames = [];
+      if (fileInput && fileInput.files.length){
+        for (var i = 0; i < fileInput.files.length; i++) fileNames.push(fileInput.files[i].name);
+      }
+      var body = lines.join("\n") + (fileNames.length ? "\n첨부 파일 (실제 사이트에서 함께 전송): " + fileNames.join(", ") : "");
+      var mailto = "mailto:" + NOTIFY + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      box.innerHTML = "<strong>제출이 접수되었습니다 · Submitted.</strong><br>실제 WordPress 사이트에서는 이 내용이 " + NOTIFY + " 로 자동 발송됩니다." +
+        (fileNames.length ? "<br>첨부 파일: " + fileNames.map(function(n){ return n.replace(/</g,"&lt;"); }).join(", ") : "") +
+        '<br><a href="' + mailto + '">지금 이메일로 직접 보내기 →</a>';
+      box.classList.add("show");
+      box.scrollIntoView({behavior:"smooth", block:"nearest"});
+      form.reset();
+      var hint = document.getElementById("fileHint");
+      if (hint) hint.textContent = "PDF, JPG, PNG, DOC 파일 가능 · 파일당 최대 10MB (실제 사이트 기준)";
+    });
+  }
+  handleForm("regForm", "regSuccess", "[techpulsekorea.com] 새 등록 신청 · New Registration");
+  handleForm("subForm", "subSuccess", "[techpulsekorea.com] 신문 구독 신청 · Paper Subscription");
+  var regFiles = document.getElementById("regFiles");
+  if (regFiles){
+    regFiles.addEventListener("change", function(){
+      var hint = document.getElementById("fileHint");
+      if (regFiles.files.length){
+        var names = [];
+        for (var i = 0; i < regFiles.files.length; i++) names.push(regFiles.files[i].name);
+        hint.textContent = "선택된 파일: " + names.join(", ");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
